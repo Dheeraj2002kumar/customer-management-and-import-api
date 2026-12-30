@@ -1,10 +1,10 @@
 # Customer Management and Import API
 
-A Node.js, Express, and MongoDB REST API for managing customer records. This
-project is intended to support customer data migration from spreadsheets and
-CSV files into an e-commerce application.
+A Node.js, Express, and MongoDB REST API for managing customer records in an
+e-commerce application. The API provides customer CRUD operations and supports
+paginated, searchable, filterable, and sortable customer listings.
 
-## Contents
+## Table of Contents
 
 - [Features](#features)
 - [Technology Stack](#technology-stack)
@@ -12,24 +12,31 @@ CSV files into an e-commerce application.
 - [Environment Variables](#environment-variables)
 - [API Reference](#api-reference)
 - [Customer Data Model](#customer-data-model)
-- [Example Requests](#example-requests)
+- [Request Examples](#request-examples)
 - [API Screenshots](#api-screenshots)
 - [Planned Enhancements](#planned-enhancements)
 
 ## Features
 
 - Create, retrieve, update, and delete customer records
-- Validate customer data with a MongoDB schema
-- Prevent duplicate email addresses
-- Health-check endpoint
-- Security middleware with Helmet and CORS
+- Validate customer data using a Mongoose schema
+- Enforce unique customer email addresses
+- Paginate customer listings
+- Search customers by first name, last name, or email
+- Filter customers by status
+- Sort customer listings by supported fields
+- Check API availability with a health endpoint
+- Apply Helmet and CORS middleware
 
 ## Technology Stack
 
-- **Runtime:** Node.js
-- **Web framework:** Express
-- **Database:** MongoDB with Mongoose
-- **Middleware:** Helmet, CORS
+| Component | Technology |
+| --- | --- |
+| Runtime | Node.js |
+| API framework | Express |
+| Database and ODM | MongoDB and Mongoose |
+| Security middleware | Helmet |
+| Cross-origin support | CORS |
 
 ## Getting Started
 
@@ -40,7 +47,7 @@ CSV files into an e-commerce application.
 
 ### Installation
 
-1. Clone the repository and move into the project directory.
+1. Clone the repository and change into the project directory.
 2. Install dependencies:
 
    ```bash
@@ -60,13 +67,13 @@ CSV files into an e-commerce application.
    npm run dev
    ```
 
-To start the server without Nodemon, run:
+To run the server without Nodemon, use:
 
 ```bash
 npm start
 ```
 
-By default, the API is available at `http://localhost:5001`.
+The default API address is `http://localhost:5001`.
 
 ## Environment Variables
 
@@ -87,15 +94,30 @@ Base URL: `http://localhost:5001`
 | --- | --- | --- |
 | `GET` | `/health` | Check whether the API is running |
 
-### Customers
+### Customer Endpoints
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `POST` | `/api/customers` | Create a customer |
-| `GET` | `/api/customers` | Retrieve all customers |
+| `GET` | `/api/customers` | Retrieve a paginated customer list |
 | `GET` | `/api/customers/:id` | Retrieve a customer by ID |
 | `PUT` | `/api/customers/:id` | Update a customer by ID |
 | `DELETE` | `/api/customers/:id` | Delete a customer by ID |
+
+### Customer List Query Parameters
+
+| Parameter | Description | Default / Allowed Values |
+| --- | --- | --- |
+| `page` | Page number to return | `1` |
+| `limit` | Number of customers per page | `10`, maximum `100` |
+| `search` | Search first name, last name, and email | Any text |
+| `status` | Filter by customer status | `active` or `inactive` |
+| `sortBy` | Field used to sort results | `createdAt`, `firstName`, `lastName`, `email` |
+| `order` | Sort direction | `asc` or `desc` (default) |
+
+The customer list response includes the matching customer records and
+pagination details: current page, page limit, total records, total pages, and
+whether a next or previous page is available.
 
 ## Customer Data Model
 
@@ -109,7 +131,7 @@ Base URL: `http://localhost:5001`
 | `createdAt` | Date | Set automatically |
 | `updatedAt` | Date | Set automatically |
 
-## Example Requests
+## Request Examples
 
 ### Create a customer
 
@@ -127,15 +149,41 @@ Content-Type: application/json
 }
 ```
 
-### Retrieve all customers
+### List customers
+
+Retrieve the first 10 customers:
 
 ```http
-GET /api/customers
+GET /api/customers?page=1&limit=10
 ```
 
-### Retrieve one customer
+Retrieve the next page:
 
-Replace `:id` with the customer's MongoDB document ID.
+```http
+GET /api/customers?page=2&limit=10
+```
+
+Search for customers whose first name, last name, or email contains `rahul`:
+
+```http
+GET /api/customers?page=1&limit=10&search=rahul
+```
+
+Retrieve only active customers:
+
+```http
+GET /api/customers?page=1&limit=10&status=active
+```
+
+Sort customers by first name in ascending order:
+
+```http
+GET /api/customers?page=1&limit=10&sortBy=firstName&order=asc
+```
+
+### Retrieve a customer
+
+Replace `:id` with the customer's MongoDB document ID:
 
 ```http
 GET /api/customers/:id
@@ -163,29 +211,29 @@ DELETE /api/customers/:id
 
 ## API Screenshots
 
-### Create a customer
+### Customer CRUD
 
-![Postman request creating a customer](img/image.png)
+| Operation | Screenshot |
+| --- | --- |
+| Create a customer | ![Postman response for creating a customer](img/image.png) |
+| List customers | ![Postman response for listing customers](img/image-1.png) |
+| Retrieve a customer by ID | ![Postman response for retrieving a customer by ID](img/image-2.png) |
+| Update a customer | ![Postman response for updating a customer](img/image-3.png) |
+| Delete a customer | ![Postman response for deleting a customer](img/image-4.png) |
 
-### Retrieve all customers
+### Pagination, Search, Filtering, and Sorting
 
-![Postman request retrieving all customers](img/image-1.png)
-
-### Retrieve a customer by ID
-
-![Postman request retrieving a customer by ID](img/image-2.png)
-
-### Update a customer
-
-![Postman request updating a customer](img/image-3.png)
-
-### Delete a customer
-
-![Postman request deleting a customer](img/image-4.png)
+| Test | Screenshot |
+| --- | --- |
+| First page, 10 customers | ![Paginated customer results for page 1](img/pagination/image.png) |
+| Second page, 10 customers | ![Paginated customer results for page 2](img/pagination/image-2.png) |
+| First page, 20 customers | ![Paginated customer results with a limit of 20](img/pagination/image-3.png) |
+| Search by name or email | ![Customer search results](img/pagination/image-4.png) |
+| Filter by active status | ![Customer results filtered by active status](img/pagination/image-5.png) |
+| Sort by first name ascending | ![Customer results sorted by first name](img/pagination/image-6.png) |
 
 ## Planned Enhancements
 
-- Paginate customer list results
 - Import customer records from CSV
 - Report invalid rows and duplicate emails in import summaries
 - Add idempotency support for customer creation

@@ -1,5 +1,6 @@
 const { model } = require("mongoose");
-const customerService = require("../services/customerService")
+const customerService = require("../services/customerService");
+const { Result } = require("express-validator");
 
 const createCustomer = async (req, res, next) => {
     try {
@@ -18,12 +19,15 @@ const createCustomer = async (req, res, next) => {
 
 const getAllCustomers = async (req, res, next) => {
     try {
-        const customers = await customerService.getAllCustomers();
+        const Result = await customerService.getAllCustomers(
+            req.query
+        );
 
         res.status(200).json({
             sussess: true,
-            count: customers.length,
-            data: customers
+            message: "Customers retrieved successfully",
+            data: Result.customers,
+            pagination: Result.pagination
         });
 
     } catch (error){
