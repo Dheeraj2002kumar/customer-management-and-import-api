@@ -1,108 +1,193 @@
 # Customer Management and Import API
 
-## Overview
+A Node.js, Express, and MongoDB REST API for managing customer records. This
+project is intended to support customer data migration from spreadsheets and
+CSV files into an e-commerce application.
 
-An e-commerce client needs to migrate customer records from an existing
-Excel/CSV system into a MERN application. The source data may include:
+## Contents
 
-- Duplicate email addresses
-- Missing phone numbers
-- Invalid email formats
-- Thousands of customer records
-- Occasional database failures
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [API Reference](#api-reference)
+- [Customer Data Model](#customer-data-model)
+- [Example Requests](#example-requests)
+- [API Screenshots](#api-screenshots)
+- [Planned Enhancements](#planned-enhancements)
 
-This project extends the base application with customer management, CSV
-import, pagination, and production reliability features.
+## Features
 
-## Requirements
+- Create, retrieve, update, and delete customer records
+- Validate customer data with a MongoDB schema
+- Prevent duplicate email addresses
+- Health-check endpoint
+- Security middleware with Helmet and CORS
 
-### 1. Customer Management APIs
+## Technology Stack
+
+- **Runtime:** Node.js
+- **Web framework:** Express
+- **Database:** MongoDB with Mongoose
+- **Middleware:** Helmet, CORS
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB running locally or a MongoDB connection URI
+
+### Installation
+
+1. Clone the repository and move into the project directory.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create a local environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Update `.env` with your MongoDB connection URI and desired port.
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+To start the server without Nodemon, run:
+
+```bash
+npm start
+```
+
+By default, the API is available at `http://localhost:5001`.
+
+## Environment Variables
+
+| Variable | Description | Example |
+| --- | --- | --- |
+| `PORT` | Port used by the API server | `5001` |
+| `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/customer_management` |
+
+Keep `.env` private. Do not commit credentials or secrets to the repository.
+
+## API Reference
+
+Base URL: `http://localhost:5001`
+
+### Health Check
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/health` | Check whether the API is running |
+
+### Customers
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `POST` | `/api/customers` | Create a customer |
-| `GET` | `/api/customers` | Get all customers |
-| `GET` | `/api/customers/:id` | Get a customer by ID |
-| `PUT` | `/api/customers/:id` | Update a customer |
-| `DELETE` | `/api/customers/:id` | Delete a customer |
+| `GET` | `/api/customers` | Retrieve all customers |
+| `GET` | `/api/customers/:id` | Retrieve a customer by ID |
+| `PUT` | `/api/customers/:id` | Update a customer by ID |
+| `DELETE` | `/api/customers/:id` | Delete a customer by ID |
 
-### 2. Pagination
+## Customer Data Model
 
-Customer lists must be paginated rather than returned in a single response.
-For example:
+| Field | Type | Requirements |
+| --- | --- | --- |
+| `firstName` | String | Required; 2–50 characters |
+| `lastName` | String | Required; 2–50 characters |
+| `email` | String | Required, valid format, and unique |
+| `phone` | String | Optional |
+| `status` | String | `active` or `inactive`; defaults to `active` |
+| `createdAt` | Date | Set automatically |
+| `updatedAt` | Date | Set automatically |
 
-```http
-GET /api/customers?page=1&limit=10
-```
+## Example Requests
 
-The response should include:
-
-- The customers for the requested page
-- The current page
-- The total number of customer records
-- The total number of pages
-
-### 3. CSV Customer Import
-
-Create the following endpoint:
+### Create a customer
 
 ```http
-POST /api/customers/import
+POST /api/customers
+Content-Type: application/json
 ```
 
-The import process should:
+```json
+{
+  "firstName": "Rahul",
+  "lastName": "Sharma",
+  "email": "rahul@example.com",
+  "phone": "9876543210"
+}
+```
 
-1. Accept customer data in CSV format.
-2. Validate every CSV record.
-3. Identify duplicate email addresses.
-4. Separate valid and invalid records.
-5. Save valid customers to MongoDB.
-6. Return an import summary containing the number of:
-   - Total records
-   - Valid records
-   - Invalid records
-   - Imported records
-   - Duplicate records
+### Retrieve all customers
 
-### 4. Production Reliability
+```http
+GET /api/customers
+```
 
-Implement the following reliability features:
+### Retrieve one customer
 
-- Centralized error handling
-- Structured logging
-- Duplicate prevention
-- Idempotency for customer creation
-- Retry handling for temporary external API failures
+Replace `:id` with the customer's MongoDB document ID.
 
-## Implementation Guidance
+```http
+GET /api/customers/:id
+```
 
-Complete the implementation in stages rather than writing all components at
-once:
+### Update a customer
 
-1. **Data model**
+```http
+PUT /api/customers/:id
+Content-Type: application/json
+```
 
-   Decide which fields are required and define the appropriate database
-   constraints.
+```json
+{
+  "firstName": "Rahul Kumar",
+  "phone": "9999999999"
+}
+```
 
-2. **CRUD APIs**
+### Delete a customer
 
-   Separate routing, controllers, and service logic.
+```http
+DELETE /api/customers/:id
+```
 
-3. **Pagination**
+## API Screenshots
 
-   Use MongoDB's `skip()` and `limit()` operations to retrieve records.
+### Create a customer
 
-4. **CSV processing**
+![Postman request creating a customer](img/image.png)
 
-   Use a Node.js CSV parsing package, such as `csv-parser`, and validate each
-   row before insertion.
+### Retrieve all customers
 
-5. **Reliability**
+![Postman request retrieving all customers](img/image-1.png)
 
-   Decide how to handle partial failures during CSV imports and retryable
-   database or external API errors.
+### Retrieve a customer by ID
 
-6. **Testing**
+![Postman request retrieving a customer by ID](img/image-2.png)
 
-   Test successful and unsuccessful scenarios with Postman or another API
-   testing tool.
+### Update a customer
+
+![Postman request updating a customer](img/image-3.png)
+
+### Delete a customer
+
+![Postman request deleting a customer](img/image-4.png)
+
+## Planned Enhancements
+
+- Paginate customer list results
+- Import customer records from CSV
+- Report invalid rows and duplicate emails in import summaries
+- Add idempotency support for customer creation
+- Improve structured logging and retry handling
+- Expand automated API tests

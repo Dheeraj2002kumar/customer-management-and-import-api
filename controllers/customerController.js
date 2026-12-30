@@ -1,0 +1,110 @@
+const { model } = require("mongoose");
+const customerService = require("../services/customerService")
+
+const createCustomer = async (req, res, next) => {
+    try {
+        const customer = await customerService.createCustomer(req.body)
+
+        res.status(201).json({
+            succes: true,
+            message: "Customer created successfully",
+            data: customer
+        });
+
+    } catch (error){
+        next(error);
+    }
+}
+
+const getAllCustomers = async (req, res, next) => {
+    try {
+        const customers = await customerService.getAllCustomers();
+
+        res.status(200).json({
+            sussess: true,
+            count: customers.length,
+            data: customers
+        });
+
+    } catch (error){
+        next(error)
+    }
+}
+
+const getCustomerById = async (req, res, next) => {
+    try{
+        const customer = await customerService.getCustomerById(
+            req.params.id
+        );
+
+        if (!customer){
+            return res.status(404).json({
+                succes: false,
+                message: "Customer not found"
+            });
+        }
+
+        res.status(200).json({
+            succes: true,
+            data: customer
+        })
+
+    } catch(error){
+        next(error);
+    }
+}
+
+const updateCustomer = async (req, res, next) => {
+    try { 
+        const customer = await customerService.updateCustomer(
+            req.params.id,
+            req.body
+        )
+
+        if (!customer){
+            return res.status(404).json({
+                succes: false,
+                message: "Customer not found"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Customer updated successfully",
+            data: customer
+        })
+
+    } catch(error){
+        next(error)
+    }
+}
+
+const deleteCustomer = async (req, res, next) => {
+    try {
+        const customer = await customerService.deleteCustomer(
+            req.params.id
+        )
+
+        if (!customer){
+            return res.status(404).json({
+                succes: false,
+                message: "Customer not found"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Customer deleted successfully"
+        })
+    } catch (error){
+        next(error);
+    }
+}
+
+module.exports = {
+    createCustomer,
+    getAllCustomers,
+    getCustomerById,
+    updateCustomer,
+    deleteCustomer
+}

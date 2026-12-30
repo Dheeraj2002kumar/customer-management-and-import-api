@@ -4,7 +4,8 @@
   "description": "An e-commerce client needs to migrate customer records from an existing Excel/CSV system into a MERN application. The source data may include:",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "keywords": [],
   "author": "",

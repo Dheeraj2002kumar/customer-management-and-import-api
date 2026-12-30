@@ -1,5 +1,73 @@
 # GitHub Project Board
 
+## GitHub Project Settings
+
+Use the following values when configuring the project.
+
+### Project Name
+
+```text
+Customer Management and Import API
+```
+
+### Short Description
+
+```text
+Development board for a MERN customer management API with CRUD operations,
+pagination, CSV imports, validation, and production reliability features.
+```
+
+### README
+
+Copy the following content into the project's README field:
+
+```markdown
+# Customer Management and Import API
+
+Track the implementation of the customer management and CSV import application.
+
+## Goals
+
+- Build complete customer CRUD APIs
+- Add pagination for large customer lists
+- Import, validate, and store CSV customer records
+- Prevent duplicate customer emails
+- Implement centralized error handling and retry behavior
+- Test success and failure scenarios
+
+## Workflow
+
+| Status | Purpose |
+| --- | --- |
+| **Backlog** | Tasks identified but not ready to start |
+| **Ready** | Clearly defined tasks ready for implementation |
+| **Processing** | Tasks currently under development |
+| **Review** | Completed tasks awaiting testing or code review |
+| **Done** | Tasks that passed review and testing |
+
+## Definition of Done
+
+A task is complete only when it has been implemented, tested, reviewed, and
+documented where required.
+```
+
+### Default Repository
+
+Set the default repository to:
+
+```text
+Dheeraj2002kumar/customer-management-and-import-api
+```
+
+If a repository with this name has not been created yet, create the GitHub
+repository first and then select it here.
+
+### Visibility
+
+- Keep the project **Private** during development.
+- Change the visibility to **Public** only if the project is intended for public
+  sharing.
+
 Use the following columns to manage the implementation workflow:
 
 | Status | Purpose |
@@ -66,12 +134,12 @@ Move tasks here after they pass testing and review.
 
 ### Customer CRUD APIs
 
-- [ ] Create the customer data model
-- [ ] Implement `POST /api/customers`
-- [ ] Implement `GET /api/customers`
-- [ ] Implement `GET /api/customers/:id`
-- [ ] Implement `PUT /api/customers/:id`
-- [ ] Implement `DELETE /api/customers/:id`
+- [x] Create the customer data model
+- [x] Implement `POST /api/customers`
+- [x] Implement `GET /api/customers`
+- [x] Implement `GET /api/customers/:id`
+- [x] Implement `PUT /api/customers/:id`
+- [x] Implement `DELETE /api/customers/:id`
 
 ### Pagination
 
@@ -104,10 +172,10 @@ Move tasks here after they pass testing and review.
 
 ### Testing
 
-- [ ] Test customer creation
-- [ ] Test customer retrieval
-- [ ] Test customer updates
-- [ ] Test customer deletion
+- [x] Test customer creation
+- [x] Test customer retrieval
+- [x] Test customer updates
+- [x] Test customer deletion
 - [ ] Test pagination
 - [ ] Test valid CSV records
 - [ ] Test invalid CSV records
