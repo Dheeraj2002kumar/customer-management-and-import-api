@@ -100,6 +100,7 @@ Base URL: `http://localhost:5001`
 | --- | --- | --- |
 | `POST` | `/api/customers` | Create a customer |
 | `GET` | `/api/customers` | Retrieve a paginated customer list |
+| `POST` | `/api/customers/import` | Import customers from a CSV file |
 | `GET` | `/api/customers/:id` | Retrieve a customer by ID |
 | `PUT` | `/api/customers/:id` | Update a customer by ID |
 | `DELETE` | `/api/customers/:id` | Delete a customer by ID |
@@ -209,6 +210,40 @@ Content-Type: application/json
 DELETE /api/customers/:id
 ```
 
+### Import customers from CSV
+
+Send the CSV file as `multipart/form-data` with the field name `space`.
+
+```text
+POST /api/customers/import
+```
+
+Required CSV columns:
+
+| Column | Required | Description |
+| --- | --- | --- |
+| `firstName` | Yes | Customer first name |
+| `lastName` | Yes | Customer last name |
+| `email` | Yes | Unique, valid email address |
+| `phone` | No | Customer phone number |
+
+Example CSV file:
+
+```csv
+firstName,lastName,email,phone
+Rahul,Sharma,rahul@gmail.com,9876543210
+Priya,Verma,priya@gmail.com,9876543211
+Sneha,Patel,sneha@gmail.com,
+```
+
+The import response summarizes:
+
+- Total rows processed
+- Customers imported
+- Invalid rows
+- Duplicate emails
+- Validation and duplicate details for each affected row
+
 ## API Screenshots
 
 ### Customer CRUD
@@ -232,10 +267,19 @@ DELETE /api/customers/:id
 | Filter by active status | ![Customer results filtered by active status](img/pagination/image-5.png) |
 | Sort by first name ascending | ![Customer results sorted by first name](img/pagination/image-6.png) |
 
+### CSV Import in Postman
+
+1. Create a `POST` request for `/api/customers/import`.
+2. Open the **Body** tab and select **form-data**.
+3. Set the key to `space`.
+4. Change the key type to **File**.
+5. Select the CSV file.
+6. Click **Send**.
+
+![Postman CSV import configuration](img/importCSV/image.png)
+
 ## Planned Enhancements
 
-- Import customer records from CSV
-- Report invalid rows and duplicate emails in import summaries
 - Add idempotency support for customer creation
 - Improve structured logging and retry handling
 - Expand automated API tests

@@ -1,23 +1,27 @@
-const express = require("express")
+const express = require("express");
 
 const router = express.Router();
 
+const upload = require("../middleware/errorMiddleware");
 const {
-    createCustomer,
-    getAllCustomers,
-    getCustomerById,
-    updateCustomer,
-    deleteCustomer
-} = require("../controllers/customerController")
+  createCustomer,
+  getAllCustomers,
+  getCustomerById,
+  updateCustomer,
+  deleteCustomer,
+  importCustomers,
+} = require("../controllers/customerController");
 
-router.post("/", createCustomer)
+router.post("/", createCustomer);
 
-router.get("/", getAllCustomers)
+router.get("/", getAllCustomers);
 
-router.get("/:id", getCustomerById)
+router.post("/import", upload.single("space"), importCustomers);
 
-router.put("/:id", updateCustomer)
+router.get("/:id", getCustomerById);
 
-router.delete("/:id", deleteCustomer)
+router.put("/:id", updateCustomer);
+
+router.delete("/:id", deleteCustomer);
 
 module.exports = router;

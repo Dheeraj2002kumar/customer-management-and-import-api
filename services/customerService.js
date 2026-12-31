@@ -101,7 +101,7 @@ const updateCustomer = async (id, updateData) => {
 }
 
 const deleteCustomer = async (id) => {
-    return await Customer.findByIdAndUpdate(id);
+    return await Customer.findByIdAndDelete(id);
 }
 
 module.exports = {
